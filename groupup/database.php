@@ -18,6 +18,6 @@
                 }
 
                 if ($conn) {
-                                echo "yay\n";
+                                
                 }
 ?>
