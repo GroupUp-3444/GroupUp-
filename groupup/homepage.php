@@ -1,6 +1,5 @@
 <?php
 // GroupUp! search page (compatible with the existing studygroups table).
-// Replace ONLY homepage.php; do not replace Caleb's scripts.php or database.php.
 require_once __DIR__ . '/database.php';
 
 function e($value): string {
