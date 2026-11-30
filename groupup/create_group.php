@@ -1,4 +1,7 @@
-<?php include("scripts.php"); ?>
+<?php 
+session_start();
+include("scripts.php"); 
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -12,7 +15,7 @@
   <div class="logo"><a href="homepage.php">GroupUp!</a></div>
   <input type="text" class="search-bar" placeholder="Search Groups">
   <ul class="nav-links">
-    <li><a href="#">Profile</a></li>
+    <li><a href="profile.php">Profile</a></li>
   </ul>
 </nav>
 

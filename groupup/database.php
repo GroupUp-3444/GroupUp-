@@ -1,4 +1,9 @@
 <?php
+                ini_set('display_errors', 1);
+                error_reporting(E_ALL);
+
+                // Force MySQLi to throw exceptions on any SQL error
+                mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
 
                 $db_server = "localhost";
                 $db_user = "root";

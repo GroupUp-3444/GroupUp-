@@ -32,7 +32,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         // 2. Convert it into a PHP DateTime object safely
         $daytime = new DateTime($rawday);
 
-        // 3. Format it for a standard MySQL DATETIME column (YYYY-MM-DD HH:mm:ss)
+        // 3. Format it for a standard MySQL DATETIME column (YYYY-MM-DD HH:mm:ss)s
         $mysql_dayt = $daytime->format('Y-m-d H:i:s');
 
         echo "Raw HTML value received: " . htmlspecialchars($rawday) . "<br>";

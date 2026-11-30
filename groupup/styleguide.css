@@ -1,0 +1,99 @@
+/* Base styles and reset */
+* {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body { 
+                background-color: #655AC3;
+                font-family: Arial, sans-serif; 
+                /*max-width: 850px; */
+                margin: 35px auto; 
+                /*padding: 0 18px; */
+                line-height: 1.5; 
+}
+
+div {
+                border-radius: 10px;
+                padding: 0 18px;
+                margin: auto;
+                max-width: 850px;
+                background-color: #FFE5B4;
+}
+
+label { display: block; margin-top: 12px; font-weight: bold; }
+input, textarea { box-sizing: border-box; width: 100%; padding: 9px; margin-top: 4px; }
+button { margin-top: 15px; padding: 10px 16px; cursor: pointer; }
+.group { border: 1px solid #ccc; border-radius: 8px; padding: 14px; margin: 12px 0; }
+.error { color: #a40000; } 
+.success { color: #176b35; }
+
+/* Navbar Container */
+.navbar {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                background-color: #FFE5B4;
+                padding: 0.8rem 2rem;
+                position: fixed;
+                top: 0;
+                z-index: 1000;
+                width: 100%;
+}
+
+/* Logo styling */
+.navbar .logo a {
+                color: #6428AD;
+                font-size: 1.5rem;
+                font-weight: 700;
+                text-decoration: none;
+                letter-spacing: 1px;
+}
+
+/* Navigation Links Wrapper */
+.nav-links {
+                display: flex;
+                list-style: none;
+                gap: 1.5rem; /* Even spacing between links */
+}
+
+/* Individual Link Item Styles */
+.nav-links a {
+                color: #e0e0e0;
+                text-decoration: none;
+                font-size: 1rem;
+                font-weight: 500;
+                padding: 0.5rem 0.8rem;
+                border-radius: 4px;
+                transition: all 0.3s ease;
+}
+
+/* Hover and Active Link Indicator States */
+.nav-links a:hover, 
+.nav-links a.active {
+                color: #ffffff;
+                background-color: #2563eb; /* Modern Royal Blue accent */
+}
+
+/* Mobile Responsiveness Breakpoint */
+@media screen and (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1rem;
+  }
+
+  .nav-links {
+    flex-direction: column;
+    width: 100%;
+    gap: 0.5rem;
+    text-align: center;
+  }
+
+  .nav-links a {
+    display: block;
+    padding: 0.8rem;
+  }
+}

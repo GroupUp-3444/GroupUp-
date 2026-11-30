@@ -1,5 +1,30 @@
 <?php 
-include("scripts.php")
+session_start();
+include("scripts.php");
+include("database.php");
+$_SESSION['groups'] = $groups;
+
+$search = trim((string) ($_GET['q'] ?? ''));
+
+if($search !== ''){
+                try{
+                                // Search description, location and subject tags. LIKE matches partial text.
+                                $pattern = '%' . $search . '%';
+                                $statement = mysqli_prepare($conn,
+                                'SELECT GID, DESCRIPT, LOCATION, DAYTME, TAGS FROM studygroups
+                                WHERE DESCRIPT LIKE ? OR LOCATION LIKE ? OR TAGS LIKE ?
+                                ORDER BY DAYTME ASC, GID DESC'
+                                );
+                                mysqli_stmt_bind_param($statement, 'sss', $pattern, $pattern, $pattern);
+                                mysqli_stmt_execute($statement);
+                                $result = mysqli_stmt_get_result($statement);
+                                $groups = mysqli_fetch_all($result, MYSQLI_ASSOC);
+                                mysqli_stmt_close($statement);
+                }catch (mysqli_sql_exception $exception) {
+                                error_log('GroupUp search error: ' . $exception->getMessage());
+                                $error = 'Unable to load study groups. Please check the database connection.';
+                }
+}
 ?>
 
 <!DOCTYPE html>
@@ -13,9 +38,11 @@ include("scripts.php")
 
 <nav class="navbar">
   <div class="logo"><a href="homepage.php">GroupUp!</a></div>
-  <input type="text" class="search-bar" placeholder="Search Groups">
+  <form style="display: contents;" action="homepage.php" method="GET">
+                <input type="text" class="search-bar" name="q" placeholder="Search Groups">
+  </form>
   <ul class="nav-links">
-    <li><a href="#">Profile</a></li>
+    <li><a href="profile.php">Profile</a></li>
   </ul>
 </nav>
 
@@ -38,12 +65,6 @@ include("scripts.php")
                                 <?php 
                                 $i++;
                                 endforeach; ?>
-
-                                <?php if ($selected_group): ?>
-                                <h2>Selected group #<?= escape_html($selected_group['GID']) ?></h2>
-                                <?= escape_html($selected_group['DESCRIPT']) ?> — <?= escape_html($selected_group['LOCATION']) ?><br>
-                                <?= escape_html($selected_group['DAYTME']) ?> | <?= escape_html($selected_group['TAGS']) ?><br>
-                                <?php endif; ?>
                                 <button type="button" onclick="window.location.href='create_group.php';">Create Group</button>
                 </div>
                 <div id="right-banner" class="container right">
@@ -69,7 +90,9 @@ include("scripts.php")
                 rb.addEventListener('click', function (event){
                                 if (event.target && event.target.closest('button')) {
                                                 localStorage.setItem("htmlstore",rbt);
-                                                window.location.href='join_group.php';
+                                                console.log(rbt);
+                                                var num = rbt.substring(rbt.indexOf("Group") + 7, rbt.indexOf("Group") + 9);
+                                                window.location.href='join_group.php?gn=' + encodeURIComponent(num);
                                 }
                 }
 
