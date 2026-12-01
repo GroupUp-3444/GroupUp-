@@ -1,6 +1,9 @@
 <?php 
 session_start();
 include("scripts.php"); 
+if(!isset($_SESSION['aid'])){
+                header("Location: login.php");
+}
 ?>
 <!DOCTYPE html>
 <html lang="en">
